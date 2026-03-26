@@ -51,6 +51,8 @@
             btn18 = new Button();
             btn19 = new Button();
             btn20 = new Button();
+            btn21 = new Button();
+            btn22 = new Button();
             SuspendLayout();
             // 
             // lbl1
@@ -300,11 +302,38 @@
             btn20.Text = "=";
             btn20.UseVisualStyleBackColor = false;
             // 
+            // btn21
+            // 
+            btn21.BackColor = Color.FromArgb(255, 255, 192);
+            btn21.Font = new Font("맑은 고딕", 18F, FontStyle.Bold, GraphicsUnit.Point, 129);
+            btn21.ForeColor = Color.Red;
+            btn21.Location = new Point(440, 219);
+            btn21.Name = "btn21";
+            btn21.Size = new Size(79, 54);
+            btn21.TabIndex = 23;
+            btn21.Text = "(";
+            btn21.UseVisualStyleBackColor = false;
+            btn21.Click += button1_Click;
+            // 
+            // btn22
+            // 
+            btn22.BackColor = Color.FromArgb(255, 255, 192);
+            btn22.Font = new Font("맑은 고딕", 18F, FontStyle.Bold, GraphicsUnit.Point, 129);
+            btn22.ForeColor = Color.Red;
+            btn22.Location = new Point(440, 279);
+            btn22.Name = "btn22";
+            btn22.Size = new Size(79, 54);
+            btn22.TabIndex = 24;
+            btn22.Text = ")";
+            btn22.UseVisualStyleBackColor = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(582, 643);
+            Controls.Add(btn22);
+            Controls.Add(btn21);
             Controls.Add(btn20);
             Controls.Add(btn19);
             Controls.Add(btn18);
@@ -360,5 +389,7 @@
         private Button btn18;
         private Button btn19;
         private Button btn20;
+        private Button btn21;
+        private Button btn22;
     }
 }

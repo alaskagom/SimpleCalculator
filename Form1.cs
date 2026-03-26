@@ -2,10 +2,7 @@ namespace SimpleCalculator
 {
     public partial class Form1 : Form
     {
-        private int operand1 = 0;
-        private int operand2 = 0;
-        private string operatorSymbol = "";
-        private bool isOperatorClicked = false;
+        private bool isEvaluated = false;
 
         public Form1()
         {
@@ -14,116 +11,117 @@ namespace SimpleCalculator
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // 숫자 버튼 이벤트 연결
-            btn5.Click += NumberButton_Click;  // 7
-            btn6.Click += NumberButton_Click;  // 8
-            btn7.Click += NumberButton_Click;  // 9
-            btn9.Click += NumberButton_Click;  // 4
-            btn10.Click += NumberButton_Click; // 5
-            btn11.Click += NumberButton_Click; // 6
-            btn13.Click += NumberButton_Click; // 1
-            btn14.Click += NumberButton_Click; // 2
-            btn15.Click += NumberButton_Click; // 3
-            btn18.Click += NumberButton_Click; // 0
+            // 숫자 및 소수점 버튼 이벤트 연결
+            btn5.Click += InputButton_Click;
+            btn6.Click += InputButton_Click;
+            btn7.Click += InputButton_Click;
+            btn9.Click += InputButton_Click;
+            btn10.Click += InputButton_Click;
+            btn11.Click += InputButton_Click;
+            btn13.Click += InputButton_Click;
+            btn14.Click += InputButton_Click;
+            btn15.Click += InputButton_Click;
+            btn18.Click += InputButton_Click;
+            btn19.Click += InputButton_Click;
 
             // 연산자 버튼 이벤트 연결
-            btn16.Click += OperatorButton_Click; // +
-            btn12.Click += OperatorButton_Click; // -
-            btn8.Click += OperatorButton_Click;  // ×
-            btn4.Click += OperatorButton_Click;  // ÷
+            btn16.Click += InputButton_Click;
+            btn12.Click += InputButton_Click;
+            btn8.Click += InputButton_Click;
+            btn4.Click += InputButton_Click;
 
             // 기타 버튼
-            btn20.Click += EqualsButton_Click;   // =
-            btn2.Click += ClearButton_Click;     // C
-            btn1.Click += ClearEntryButton_Click; // CE
-            btn3.Click += DeleteButton_Click;    // del
+            btn20.Click += EqualsButton_Click;
+            btn2.Click += ClearButton_Click;
+            btn1.Click += ClearEntryButton_Click;
+            btn3.Click += DeleteButton_Click;
         }
 
-        private void NumberButton_Click(object sender, EventArgs e)
+        private void InputButton_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
             if (btn == null) return;
 
-            if (txtb2.Text == "0" || isOperatorClicked)
+            // 계산이 완료된 직후 새로운 버튼을 눌렀을 경우
+            if (isEvaluated)
             {
-                txtb2.Text = "";
-                isOperatorClicked = false;
+                if (btn.Text == "+" || btn.Text == "-" || btn.Text == "×" || btn.Text == "÷")
+                {
+                    // 연산자를 누르면 이전 결과에서 이어서 계산
+                    txtb1.Text = txtb2.Text; 
+                }
+                else
+                {
+                    // 숫자를 누르면 새로 시작
+                    txtb1.Text = ""; 
+                }
+                isEvaluated = false;
             }
 
-            // 첫 번째 방법: 문자열 덧셈 연산자 사용
-            // txtb2.Text = txtb2.Text + btn.Text;
+            // 앞의 0 제거 로직
+            if (txtb1.Text == "0" && btn.Text != ".")
+                txtb1.Text = "";
 
-            // 두 번째 방법: 복합 대입 연산자 사용
-            txtb2.Text += btn.Text;
-        }
-
-        private void OperatorButton_Click(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            if (btn == null) return;
-
-            if (!string.IsNullOrEmpty(txtb2.Text))
-                operand1 = int.Parse(txtb2.Text);
-
-            operatorSymbol = btn.Text;
-            txtb1.Text = operand1.ToString() + " " + operatorSymbol;
-            isOperatorClicked = true;
+            txtb1.Text += btn.Text;
+            txtb2.Text = txtb1.Text;
         }
 
         private void EqualsButton_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtb2.Text))
-                operand2 = int.Parse(txtb2.Text);
-
-            int result = 0;
-
-            switch (operatorSymbol)
+            try
             {
-                case "+":
-                    result = operand1 + operand2;
-                    break;
-                case "-":
-                    result = operand1 - operand2;
-                    break;
-                case "×":
-                    result = operand1 * operand2;
-                    break;
-                case "÷":
-                    if (operand2 != 0)
-                        result = operand1 / operand2;
-                    break;
-            }
+                // 화면의 '×', '÷' 기호를 C# 계산용 기호로 치환
+                // 키보드로 입력한 괄호 '(', ')' 역시 완벽히 지원합니다.
+                string expression = txtb1.Text.Replace("×", "*").Replace("÷", "/");
+                
+                // DataTable.Compute 메서드를 사용해 사칙연산 우선순위 및 괄호를 완벽히 처리
+                System.Data.DataTable table = new System.Data.DataTable();
+                var result = table.Compute(expression, string.Empty);
 
-            txtb1.Text = operand1.ToString() + " " + operatorSymbol + " " + operand2.ToString() + " =";
-            txtb2.Text = result.ToString();
-            isOperatorClicked = true;
+                txtb1.Text += " = " + result.ToString();
+                txtb2.Text = result.ToString();
+                isEvaluated = true;
+            }
+            catch
+            {
+                // 잘못된 수식일 때 오류 처리
+                txtb2.Text = "Error";
+                isEvaluated = true;
+            }
         }
 
         private void ClearButton_Click(object sender, EventArgs e)
         {
             txtb1.Text = "";
             txtb2.Text = "0";
-            operand1 = 0;
-            operand2 = 0;
-            operatorSymbol = "";
+            isEvaluated = false;
         }
 
         private void ClearEntryButton_Click(object sender, EventArgs e)
         {
+            txtb1.Text = "";
             txtb2.Text = "0";
         }
 
         private void DeleteButton_Click(object sender, EventArgs e)
         {
-            if (txtb2.Text.Length > 0)
+            if (isEvaluated) return;
+
+            if (txtb1.Text.Length > 0)
             {
-                txtb2.Text = txtb2.Text.Substring(0, txtb2.Text.Length - 1);
+                txtb1.Text = txtb1.Text.Substring(0, txtb1.Text.Length - 1);
             }
 
-            if (txtb2.Text == "" || txtb2.Text == "-")
+            if (txtb1.Text == "")
             {
-                txtb2.Text = "0";
+                txtb1.Text = "0";
             }
+            txtb2.Text = txtb1.Text;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
