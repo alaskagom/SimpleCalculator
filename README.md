@@ -33,6 +33,7 @@
 
 
 !\[과제1 실행화면](img/4주차과제1.png)
+<img width="567" height="557" alt="4주차과제1" src="https://github.com/user-attachments/assets/dc2bb4cb-cd5f-4b60-9349-536f9a10b9a0" />
 
 
 
@@ -57,6 +58,7 @@
 
 
 !\[과제2 실행화면](img/4주차과제2.png)
+<img width="561" height="543" alt="4주차과제2" src="https://github.com/user-attachments/assets/145ff40a-2227-4f35-8e2e-7a83492ef888" />
 
 
 
@@ -87,6 +89,9 @@
 !\[과제3 실행화면](img/4주차과제3-2.png)
 
 !\[과제3 실행화면](img/4주차과제3-3.png)
+<img width="539" height="557" alt="4주차과제3-1" src="https://github.com/user-attachments/assets/7ce49b66-07eb-4272-b7e4-3a269ea726a7" />
+<img width="520" height="542" alt="4주차과제3-2" src="https://github.com/user-attachments/assets/aee72fbb-4d95-43c6-8c67-be8e99c2869c" />
+<img width="568" height="553" alt="4주차과제3-3" src="https://github.com/user-attachments/assets/22a37df2-0076-4b40-b8d6-2a771e44a739" />
 
 
 
@@ -127,6 +132,7 @@
 \## 실행화면(과제4)
 
 \-과제4코드의실행스크린샷
+<img width="522" height="556" alt="4주차과제4" src="https://github.com/user-attachments/assets/878451c8-0365-4153-8e55-331d1dac761a" />
 
 
 
