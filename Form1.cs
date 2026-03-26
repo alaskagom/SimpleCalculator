@@ -30,6 +30,10 @@ namespace SimpleCalculator
             btn8.Click += InputButton_Click;
             btn4.Click += InputButton_Click;
 
+            // 괄호 버튼 이벤트 연결
+            btn21.Click += InputButton_Click; // (
+            btn22.Click += InputButton_Click; // )
+
             // 기타 버튼
             btn20.Click += EqualsButton_Click;
             btn2.Click += ClearButton_Click;
@@ -73,7 +77,12 @@ namespace SimpleCalculator
                 // 화면의 '×', '÷' 기호를 C# 계산용 기호로 치환
                 // 키보드로 입력한 괄호 '(', ')' 역시 완벽히 지원합니다.
                 string expression = txtb1.Text.Replace("×", "*").Replace("÷", "/");
-                
+
+                // 괄호 앞뒤로 생략된 곱셈 기호 복원 (예: 2(9+3) -> 2*(9+3))
+                expression = System.Text.RegularExpressions.Regex.Replace(expression, @"(\d)(\()", "$1*(");
+                expression = System.Text.RegularExpressions.Regex.Replace(expression, @"(\))(\d)", ")*$1");
+                expression = expression.Replace(")(", ")*(");
+
                 // DataTable.Compute 메서드를 사용해 사칙연산 우선순위 및 괄호를 완벽히 처리
                 System.Data.DataTable table = new System.Data.DataTable();
                 var result = table.Compute(expression, string.Empty);
@@ -117,11 +126,6 @@ namespace SimpleCalculator
                 txtb1.Text = "0";
             }
             txtb2.Text = txtb1.Text;
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

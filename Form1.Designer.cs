@@ -313,7 +313,6 @@
             btn21.TabIndex = 23;
             btn21.Text = "(";
             btn21.UseVisualStyleBackColor = false;
-            btn21.Click += button1_Click;
             // 
             // btn22
             // 
