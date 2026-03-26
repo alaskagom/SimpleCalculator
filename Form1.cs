@@ -34,6 +34,9 @@ namespace SimpleCalculator
 
             // 기타 버튼
             btn20.Click += EqualsButton_Click;   // =
+            btn2.Click += ClearButton_Click;     // C
+            btn1.Click += ClearEntryButton_Click; // CE
+            btn3.Click += DeleteButton_Click;    // del
         }
 
         private void NumberButton_Click(object sender, EventArgs e)
@@ -94,6 +97,33 @@ namespace SimpleCalculator
             txtb1.Text = operand1.ToString() + " " + operatorSymbol + " " + operand2.ToString() + " =";
             txtb2.Text = result.ToString();
             isOperatorClicked = true;
+        }
+
+        private void ClearButton_Click(object sender, EventArgs e)
+        {
+            txtb1.Text = "";
+            txtb2.Text = "0";
+            operand1 = 0;
+            operand2 = 0;
+            operatorSymbol = "";
+        }
+
+        private void ClearEntryButton_Click(object sender, EventArgs e)
+        {
+            txtb2.Text = "0";
+        }
+
+        private void DeleteButton_Click(object sender, EventArgs e)
+        {
+            if (txtb2.Text.Length > 0)
+            {
+                txtb2.Text = txtb2.Text.Substring(0, txtb2.Text.Length - 1);
+            }
+
+            if (txtb2.Text == "" || txtb2.Text == "-")
+            {
+                txtb2.Text = "0";
+            }
         }
     }
 }
