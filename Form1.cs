@@ -2,6 +2,11 @@ namespace SimpleCalculator
 {
     public partial class Form1 : Form
     {
+        private int operand1 = 0;
+        private int operand2 = 0;
+        private string operatorSymbol = "";
+        private bool isOperatorClicked = false;
+
         public Form1()
         {
             InitializeComponent();
@@ -9,7 +14,72 @@ namespace SimpleCalculator
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            // 숫자 버튼 이벤트 연결
+            btn5.Click += NumberButton_Click;  // 7
+            btn6.Click += NumberButton_Click;  // 8
+            btn7.Click += NumberButton_Click;  // 9
+            btn9.Click += NumberButton_Click;  // 4
+            btn10.Click += NumberButton_Click; // 5
+            btn11.Click += NumberButton_Click; // 6
+            btn13.Click += NumberButton_Click; // 1
+            btn14.Click += NumberButton_Click; // 2
+            btn15.Click += NumberButton_Click; // 3
+            btn18.Click += NumberButton_Click; // 0
 
+            // 연산자 버튼 이벤트 연결 (더하기만)
+            btn16.Click += OperatorButton_Click; // +
+
+            // 기타 버튼
+            btn20.Click += EqualsButton_Click;   // =
+        }
+
+        private void NumberButton_Click(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn == null) return;
+
+            if (txtb2.Text == "0" || isOperatorClicked)
+            {
+                txtb2.Text = "";
+                isOperatorClicked = false;
+            }
+
+            // 첫 번째 방법: 문자열 덧셈 연산자 사용
+            // txtb2.Text = txtb2.Text + btn.Text;
+
+            // 두 번째 방법: 복합 대입 연산자 사용
+            txtb2.Text += btn.Text;
+        }
+
+        private void OperatorButton_Click(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn == null) return;
+
+            if (!string.IsNullOrEmpty(txtb2.Text))
+                operand1 = int.Parse(txtb2.Text);
+
+            operatorSymbol = btn.Text;
+            txtb1.Text = operand1.ToString() + " " + operatorSymbol;
+            isOperatorClicked = true;
+        }
+
+        private void EqualsButton_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtb2.Text))
+                operand2 = int.Parse(txtb2.Text);
+
+            int result = 0;
+
+            // 더하기 기능만 구현
+            if (operatorSymbol == "+")
+            {
+                result = operand1 + operand2;
+            }
+
+            txtb1.Text = operand1.ToString() + " " + operatorSymbol + " " + operand2.ToString() + " =";
+            txtb2.Text = result.ToString();
+            isOperatorClicked = true;
         }
 
         private void lbl1_Click(object sender, EventArgs e)
