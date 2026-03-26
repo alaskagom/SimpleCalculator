@@ -95,35 +95,5 @@ namespace SimpleCalculator
             txtb2.Text = result.ToString();
             isOperatorClicked = true;
         }
-
-        private void lbl1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtb1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtb2_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btn4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btn19_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btn1_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

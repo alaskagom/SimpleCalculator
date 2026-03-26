@@ -63,7 +63,6 @@
             lbl1.Size = new Size(420, 62);
             lbl1.TabIndex = 0;
             lbl1.Text = "Simple Calculator";
-            lbl1.Click += lbl1_Click;
             // 
             // txtb1
             // 
@@ -72,7 +71,6 @@
             txtb1.Name = "txtb1";
             txtb1.Size = new Size(334, 34);
             txtb1.TabIndex = 1;
-            txtb1.TextChanged += txtb1_TextChanged;
             // 
             // txtb2
             // 
@@ -81,7 +79,6 @@
             txtb2.Name = "txtb2";
             txtb2.Size = new Size(334, 34);
             txtb2.TabIndex = 2;
-            txtb2.TextChanged += txtb2_TextChanged;
             // 
             // btn1
             // 
@@ -92,7 +89,6 @@
             btn1.TabIndex = 3;
             btn1.Text = "CE";
             btn1.UseVisualStyleBackColor = true;
-            btn1.Click += btn1_Click;
             // 
             // btn2
             // 
@@ -125,7 +121,6 @@
             btn4.TabIndex = 6;
             btn4.Text = "÷";
             btn4.UseVisualStyleBackColor = false;
-            btn4.Click += btn4_Click;
             // 
             // btn5
             // 
@@ -292,7 +287,6 @@
             btn19.TabIndex = 21;
             btn19.Text = ".";
             btn19.UseVisualStyleBackColor = true;
-            btn19.Click += btn19_Click;
             // 
             // btn20
             // 
